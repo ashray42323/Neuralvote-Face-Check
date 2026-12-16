@@ -1,0 +1,23 @@
+{
+  "photos": 9,
+  "people": 1,
+  "copies_scored": 2425,
+  "copies_no_face": 275,
+  "good_share": 0.7715463917525773,
+  "min_score": 0.7,
+  "seed": 0,
+  "rules": {
+    "accuracy": 0.7331958762886598,
+    "bad_let_through": 0.10469314079422383,
+    "good_rejected": 0.31480491715660075
+  },
+  "network": {
+    "unseen photos": {
+      "accuracy": 0.8886597938144329,
+      "bad_let_through": 0.11010830324909747,
+      "good_rejected": 0.11170497060395511,
+      "mean_abs_error": 0.05107601862440934
+    }
+  },
+  "final_epochs": 107
+}

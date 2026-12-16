@@ -1,0 +1,50 @@
+# NeuralVote configuration — every tunable number lives here.
+
+models:
+  detector: models/face_detection_yunet_2023mar.onnx      # YuNet (OpenCV Zoo), face box + 5 landmarks
+  recognizer: models/face_recognition_sface_2021dec.onnx  # SFace (OpenCV Zoo), 128-d embedding
+
+detector:
+  score_threshold: 0.80     # minimum face-detection confidence
+  nms_threshold: 0.30
+  max_side: 960             # large photos are downscaled before detection (speed)
+  multi_face_ratio: 0.6     # a 2nd face at least this big (vs the main face) = 2 people at the gate; smaller = background, ignored
+
+quality:                    # frames that fail any check are rejected BEFORE matching
+  min_face_px: 80           # face box shorter side, in pixels
+  min_sharpness: 80.0       # variance of Laplacian on the aligned 112x112 face (lower = blurrier)
+  min_brightness: 50        # mean grey level of the aligned face (0-255)
+  max_brightness: 210
+  max_abs_yaw: 0.35         # head turn for the MATCHING shot (0 = frontal)
+  use_learned: false        # true = the NumPy quality network replaces the sharpness and brightness rules
+  learned_min_score: 0.70   # lowest accepted score = predicted similarity to a clean photo (0-1)
+  learned_model: models/quality_net.npz   # made by train_quality_net.py; if missing, the rules above are used
+
+liveness:
+  enabled: true
+  min_turn_yaw: 0.40        # how far the head must turn in the challenge shot (check the live yaw readout)
+  max_front_yaw: 0.25       # the first shot must be roughly frontal
+  same_person_min_sim: 0.30 # both shots must show the same person
+
+matcher:
+  # Cosine similarity between SFace embeddings (range about -1..1).
+  # OpenCV reports 0.363 as SFace's same-person threshold on LFW.
+  # There is a REVIEW band around it instead of one hard cut-off:
+  #   score >= repeat_threshold            -> REPEAT  (already voted, stop)
+  #   score <  new_threshold               -> NEW     (allow and enrol)
+  #   new_threshold <= score < repeat      -> REVIEW  (officer decides)
+  # Re-calibrate both values with the Evaluation page on your own data.
+  new_threshold: 0.28
+  repeat_threshold: 0.45
+
+storage:
+  # session = every browser session gets its own database in memory; nothing is written to disk (public demo)
+  # file    = one database file on this computer, shared by all browser tabs (local use at one gate)
+  mode: session
+  database: data/neuralvote.db   # only used in "file" mode; stores embeddings + decisions, never images
+
+about:                           # shown in the footer; a link appears once it starts with https://
+  author: Ashray Poudel
+  github: YOUR_GITHUB_LINK
+  linkedin: YOUR_LINKEDIN_LINK
+  live_demo: YOUR_LIVE_DEMO_LINK

@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest==9.2.0
+onnx==1.23.2          # only for describe_models.py

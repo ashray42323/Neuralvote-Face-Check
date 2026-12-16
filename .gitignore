@@ -1,0 +1,22 @@
+# Private: face photos (only the README is kept)
+sample_faces/*
+!sample_faces/README.txt
+
+# Private: databases and recorded data
+data/
+*.db
+*.db-*
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Python and macOS
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Backups and share files
+neuralvote_app_backup_*/
+NeuralVote_share.zip

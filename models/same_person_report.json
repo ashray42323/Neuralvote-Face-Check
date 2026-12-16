@@ -1,0 +1,11 @@
+{
+  "photos": 9,
+  "photos_with_a_face": 9,
+  "people": 1,
+  "same_person_pairs": 36,
+  "min": 0.769,
+  "median": 0.856,
+  "max": 0.946,
+  "repeat_threshold": 0.45,
+  "pairs_at_or_above_threshold": 36
+}

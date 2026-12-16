@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#333333"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F2F2"
+textColor = "#222222"
+borderColor = "#D9D9D9"
+linkColor = "#333333"
+codeTextColor = "#222222"
+
+[client]
+toolbarMode = "viewer"        # hides the developer menu
+
+[server]
+maxUploadSize = 50            # MB; keep equal to MAX_ZIP_MB in neuralvote/uploads.py
+showEmailPrompt = false       # no "Email:" question on the first start
+
+[browser]
+gatherUsageStats = false      # no telemetry
