@@ -4,7 +4,7 @@ A face check at the polling gate that stops the same person from voting twice, w
 
 Author: Ashray Poudel
 
-**Live demo:** coming soon <!-- replace with the Streamlit link -->
+**Live demo:** https://neuralvote-face-check.streamlit.app/
 
 ![Overview page](docs/overview.png)
 ![Gate check that found a repeat voter](docs/gate_check.png)
